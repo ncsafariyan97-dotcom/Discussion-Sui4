@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Interactive Speaking Course</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .topic-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .topic-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        
+        .topic-title {
+            font-size: 1.5em;
+            color: #2d3748;
+        }
+        
+        .section {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .vocab-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .vocab-word {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .vocab-phonetic {
+            color: #a0aec0;
+            font-style: italic;
+            margin: 5px 0;
+        }
+        
+        .vocab-meaning {
+            color: #4a5568;
+        }
+        
+        .idiom-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .idiom-text {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .idiom-meaning {
+            margin-top: 8px;
+            font-size: 0.95em;
+        }
+        
+        .peel-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .peel-p { background: #fed7d7; border-left: 4px solid #e53e3e; }
+        .peel-e { background: #feebc8; border-left: 4px solid #ed8936; }
+        .peel-l { background: #c6f6d5; border-left: 4px solid #38a169; }
+        
+        .role-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .role-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .role-card ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .timer {
+            font-size: 2em;
+            text-align: center;
+            color: #e53e3e;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #edf2f7;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background: #e2e8f0;
+        }
+        
+        .quiz-option input {
+            margin-right: 10px;
+        }
+        
+        .stars {
+            font-size: 1.5em;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .star {
+            cursor: pointer;
+            opacity: 0.3;
+            transition: opacity 0.2s;
+        }
+        
+        .star.active {
+            opacity: 1;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin: 10px 0;
+            font-family: inherit;
+        }
+        
+        .hidden { display: none; }
+        
+        .tab-btn {
+            background: #edf2f7;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .result-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .result-good { background: #c6f6d5; }
+        .result-ok { background: #feebc8; }
+        .result-bad { background: #fed7d7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Interactive Speaking Course</h1>
+            <p>Topic 1: Types of Advertisement</p>
+        </div>
+        
+        <!-- WARM UP -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">🖼️</div>
+                <div class="topic-title">Warm-up</div>
+            </div>
+            
+            <div class="section">
+                <h3>Look at these two people:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+                    <div style="background: #fed7d7; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 3em;">😫</div>
+                        <p style="margin-top: 10px; font-weight: bold;">Person A</p>
+                        <p style="font-size: 0.9em;">Stressed by too many ads</p>
+                    </div>
+                    <div style="background: #c6f6d5; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 3em;">😊</div>
+                        <p style="margin-top: 10px; font-weight: bold;">Person B</p>
+                        <p style="font-size: 0.9em;">Happy after buying from ad</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 15px; font-weight: bold;">Discussion Questions:</p>
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li>Which person are YOU more like?</li>
+                    <li>Do ads help you or annoy you?</li>
+                    <li>When did an ad last influence you?</li>
+                </ol>
+                
+                <button class="btn" onclick="startTimer(120, 'timer1')">⏱️ Start 2-Min Timer</button>
+                <div id="timer1" class="timer hidden">02:00</div>
+            </div>
+        </div>
+        
+        <!-- VOCABULARY -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">📚</div>
+                <div class="topic-title">Vocabulary</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">🏢 billboard</div>
+                <div class="vocab-phonetic">/ˈbɪlbɔːd/</div>
+                <div class="vocab-meaning">Large outdoor advertisement</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">⭐ endorsement</div>
+                <div class="vocab-phonetic">/ɪnˈdɔːsmənt/</div>
+                <div class="vocab-meaning">Celebrity recommendation</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">🎯 target audience</div>
+                <div class="vocab-phonetic">/ˈtɑːɡɪt ˈɔːdiəns/</div>
+                <div class="vocab-meaning">People ads aim to reach</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">📢 call to action</div>
+                <div class="vocab-phonetic">/kɔːl tuː ˈækʃn/</div>
+                <div class="vocab-meaning">Phrase urging immediate buy</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">❤️ brand loyalty</div>
+                <div class="vocab-phonetic">/brænd ˈlɔɪəlti/</div>
+                <div class="vocab-meaning">Customer devotion to brand</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">💪 persuasive</div>
+                <div class="vocab-phonetic">/pəˈsweɪsɪv/</div>
+                <div class="vocab-meaning">Convincing, influencing</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">⚠️ misleading</div>
+                <div class="vocab-phonetic">/mɪsˈliːdɪŋ/</div>
+                <div class="vocab-meaning">Giving wrong impression</div>
+            </div>
+            
+            <div class="vocab-item">
+                <div class="vocab-word">👁️ subliminal</div>
+                <div class="vocab-phonetic">/sʌbˈlɪmɪnl/</div>
+                <div class="vocab-meaning">Hidden, below consciousness</div>
+            </div>
+        </div>
+        
+        <!-- IDIOMS -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">🎯</div>
+                <div class="topic-title">Idioms</div>
+            </div>
+            
+            <div class="idiom-box">
+                <div class="idiom-text">"To sell like hot cakes"</div>
+                <div class="idiom-meaning">= To sell very quickly<br><em>"The new iPhone is selling like hot cakes."</em></div>
+            </div>
+            
+            <div class="idiom-box" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="idiom-text">"A hard sell"</div>
+                <div class="idiom-meaning">= Aggressive advertising<br><em>"Car salesmen are always a hard sell."</em></div>
+            </div>
+            
+            <div class="idiom-box" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="idiom-text">"To buy into something"</div>
+                <div class="idiom-meaning">= To believe an idea<br><em>"I don't buy into the idea that expensive means better."</em></div>
+            </div>
+            
+            <div class="idiom-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <div class="idiom-text">"To jump on the bandwagon"</div>
+                <div class="idiom-meaning">= To follow a trend<br><em>"Every company is jumping on the eco-friendly bandwagon."</em></div>
+            </div>
+            
+            <div class="idiom-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="idiom-text">"A captive audience"</div>
+                <div class="idiom-meaning">= People who can't avoid your ad<br><em>"Subway ads have a captive audience."</em></div>
+            </div>
+        </div>
+        
+        <!-- PEEL FRAMEWORK -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">📝</div>
+                <div class="topic-title">PEEL Framework</div>
+            </div>
+            
+            <div class="peel-box peel-p">
+                <strong>🎯 P = POINT</strong><br>
+                Your opinion clearly stated<br>
+                <em>"I believe advertising is necessary..."</em>
+            </div>
+            
+            <div class="peel-box peel-e">
+                <strong>📊 E = EVIDENCE</strong><br>
+                Real example from life<br>
+                <em>"For example, how would we know about new medicines?"</em>
+            </div>
+            
+            <div class="peel-box peel-e" style="background: #c6f6d5; border-left-color: #38a169;">
+                <strong>💡 E = EXPLANATION</strong><br>
+                Why this matters<br>
+                <em>"Without ads, important products couldn't reach people."</em>
+            </div>
+            
+            <div class="peel-box peel-l">
+                <strong>🔗 L = LINK</strong><br>
+                Connect back to question<br>
+                <em>"Therefore, advertising serves an essential function."</em>
+            </div>
+            
+            <div class="section">
+                <h3>Practice:</h3>
+                <p style="margin-bottom: 10px;"><strong>"To what extent can advertisements change people's taste?"</strong></p>
+                <textarea rows="3" placeholder="Write your PEEL answer here..."></textarea>
+            </div>
+        </div>
+        
+        <!-- SIMULATION -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">🎭</div>
+                <div class="topic-title">Simulation: Marketing Team</div>
+            </div>
+            
+            <div class="section">
+                <h3>📋 Scenario:</h3>
+                <p>Eco-friendly water bottle company wants to launch on social media. Budget: $20,000</p>
+            </div>
+            
+            <div class="role-card">
+                <h4>🎥 Influencer/Blogger</h4>
+                <ul>
+                    <li>500K followers</li>
+                    <li>Cares about authenticity</li>
+                    <li>Charges $5,000/post</li>
+                    <li><strong>Goal:</strong> Natural content, not like an ad</li>
+                </ul>
+            </div>
+            
+            <div class="role-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <h4>📱 Social Media Manager</h4>
+                <ul>
+                    <li>Needs engagement & viral content</li>
+                    <li>$20,000 budget</li>
+                    <li>Algorithm favors video</li>
+                    <li><strong>Goal:</strong> Maximum reach</li>
+                </ul>
+            </div>
+            
+            <div class="role-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <h4>💼 Business Owner</h4>
+                <ul>
+                    <li>Invested life savings</li>
+                    <li>Needs sales FAST</li>
+                    <li>Targets millennials & Gen Z</li>
+                    <li><strong>Goal:</strong> ROI in 3 months</li>
+                </ul>
+            </div>
+            
+            <div class="role-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <h4>🎨 Graphic Designer</h4>
+                <ul>
+                    <li>Wants premium look</li>
+                    <li>Hates stock images</li>
+                    <li>Knows color psychology</li>
+                    <li><strong>Goal:</strong> Shareable visuals</li>
+                </ul>
+            </div>
+            
+            <button class="btn" onclick="startTimer(600, 'timer2')">⏱️ Start 10-Min Prep Timer</button>
+            <div id="timer2" class="timer hidden">10:00</div>
+        </div>
+        
+        <!-- QUIZ -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">❓</div>
+                <div class="topic-title">Quiz</div>
+            </div>
+            
+            <div class="section">
+                <h3>1. What does "call to action" mean?</h3>
+                <label class="quiz-option"><input type="radio" name="q1" value="a"> A phone call to customer service</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="b"> A phrase urging immediate purchase</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="c"> A complaint about an ad</label>
+            </div>
+            
+            <div class="section">
+                <h3>2. Which idiom means "to sell very quickly"?</h3>
+                <label class="quiz-option"><input type="radio" name="q2" value="a"> A hard sell</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="b"> Sell like hot cakes</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="c"> Buy into something</label>
+            </div>
+            
+            <div class="section">
+                <h3>3. In PEEL, what does first E stand for?</h3>
+                <label class="quiz-option"><input type="radio" name="q3" value="a"> Example</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="b"> Evidence</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="c"> Explanation</label>
+            </div>
+            
+            <div class="section">
+                <h3>4. What does "misleading" mean?</h3>
+                <label class="quiz-option"><input type="radio" name="q4" value="a"> Very expensive</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="b"> Giving wrong impression</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="c"> Extremely popular</label>
+            </div>
+            
+            <button class="btn" onclick="checkQuiz()">✅ Check Answers</button>
+            <div id="quizResult" class="result-box hidden"></div>
+        </div>
+        
+        <!-- SELF ASSESSMENT -->
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-icon">⭐</div>
+                <div class="topic-title">Self-Assessment</div>
+            </div>
+            
+            <div class="section">
+                <h3>Rate yourself (tap stars):</h3>
+                
+                <div style="margin: 15px 0;">
+                    <p><strong>Fluency</strong> - Speak without long pauses</p>
+                    <div class="stars" id="star1">
+                        <span class="star" onclick="rateStar('star1', 1)">⭐</span>
+                        <span class="star" onclick="rateStar('star1', 2)">⭐</span>
+                        <span class="star" onclick="rateStar('star1', 3)">⭐</span>
+                        <span class="star" onclick="rateStar('star1', 4)">⭐</span>
+                        <span class="star" onclick="rateStar('star1', 5)">⭐</span>
+                    </div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <p><strong>Accuracy</strong> - Few grammar mistakes</p>
+                    <div class="stars" id="star2">
+                        <span class="star" onclick="rateStar('star2', 1)">⭐</span>
+                        <span class="star" onclick="rateStar('star2', 2)">⭐</span>
+                        <span class="star" onclick="rateStar('star2', 3)">⭐</span>
+                        <span class="star" onclick="rateStar('star2', 4)">⭐</span>
+                        <span class="star" onclick="rateStar('star2', 5)">⭐</span>
+                    </div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <p><strong>Vocabulary</strong> - Used 5+ new words</p>
+                    <div class="stars" id="star3">
+                        <span class="star" onclick="rateStar('star3', 1)">⭐</span>
+                        <span class="star" onclick="rateStar('star3', 2)">⭐</span>
+                        <span class="star" onclick="rateStar('star3', 3)">⭐</span>
+                        <span class="star" onclick="rateStar('star3', 4)">⭐</span>
+                        <span class="star" onclick="rateStar('star3', 5)">⭐</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📝 Reflection:</h3>
+                <textarea rows="3" placeholder="What was most challenging today?"></textarea>
+                <textarea rows="3" placeholder="What will you practice next time?"></textarea>
+            </div>
+            
+            <div class="section" style="background: #fff5f5; border: 2px dashed #fc8181;">
+                <h3>🎙️ Homework: Record Yourself</h3>
+                <p>"What is the most creative ad you've seen? Describe it and explain why it was effective."</p>
+                <p style="margin-top: 10px; color: #718096;">Use PEEL + 2 idioms. 2-3 minutes.</p>
+                <p style="margin-top: 10px;">📱 Use your phone voice recorder!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startTimer(seconds, elementId) {
+            const display = document.getElementById(elementId);
+            display.classList.remove('hidden');
+            let remaining = seconds;
+            
+            const interval = setInterval(() => {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    display.textContent = "Time's up! 🎉";
+                    alert("Time's up! Great practice!");
+                }
+                remaining--;
+            }, 1000);
+        }
+        
+        function rateStar(containerId, rating) {
+            const stars = document.getElementById(containerId).querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        function checkQuiz() {
+            const answers = { q1: 'b', q2: 'b', q3: 'b', q4: 'b' };
+            let score = 0;
+            let total = 4;
+            
+            for (let q in answers) {
+                const selected = document.querySelector('input[name="' + q + '"]:checked');
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+            
+            const resultDiv = document.getElementById('quizResult');
+            resultDiv.classList.remove('hidden');
+            
+            if (score === total) {
+                resultDiv.className = 'result-box result-good';
+                resultDiv.innerHTML = `<strong>🎉 Perfect! ${score}/${total} correct!</strong><br>You've mastered this topic!`;
+            } else if (score >= total/2) {
+                resultDiv.className = 'result-box result-ok';
+                resultDiv.innerHTML = `<strong>👍 Good job! ${score}/${total} correct.</strong><br>Review vocabulary and try again!`;
+            } else {
+                resultDiv.className = 'result-box result-bad';
+                resultDiv.innerHTML = `<strong>📚 Keep practicing! ${score}/${total} correct.</strong><br>Go back to vocabulary section!`;
+            }
+        }
+    </script>
+</body>
+</html>
